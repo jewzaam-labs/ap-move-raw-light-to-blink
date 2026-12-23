@@ -14,6 +14,18 @@ from ap_move_raw_light_to_blink import move_lights, config
 class TestMoveFiles:
     """Tests for move_files function."""
 
+    @pytest.mark.parametrize("quiet", [True, False])
+    @patch("ap_common.get_filtered_metadata", return_value={})
+    @patch("ap_common.delete_empty_directories")
+    def test_quiet_controls_metadata_status(
+        self, mock_delete, mock_get_metadata, quiet, tmp_path
+    ):
+        """--quiet suppresses the metadata status output."""
+        move_lights.move_files(
+            str(tmp_path / "source"), str(tmp_path / "dest"), quiet=quiet
+        )
+        assert mock_get_metadata.call_args[1]["printStatus"] is (not quiet)
+
     @patch("ap_common.get_filtered_metadata")
     @patch("ap_common.normalize_filename")
     @patch("ap_common.move_file")

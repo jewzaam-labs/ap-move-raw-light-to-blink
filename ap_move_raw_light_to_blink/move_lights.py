@@ -97,7 +97,7 @@ def move_files(
         filters={NORMALIZED_HEADER_TYPE: TYPE_LIGHT},
         debug=debug,
         profileFromPath=False,
-        printStatus=True,
+        printStatus=not quiet,
     )
 
     # Collect all "target" directories (parent of DATE) so can create "accept" sub-dirs
